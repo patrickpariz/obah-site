@@ -1,31 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-import { supabase } from '@/app/lib/supabase'
 import { useReveal } from '@/app/hooks/useReveal'
 
+const LINK_WHATSAPP = `https://wa.me/5521993753021?text=${encodeURIComponent('Olá! Vim pelo site do Obah.')}`
+
 export default function Contato() {
-  const [enviado, setEnviado] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState({ nome: '', email: '', mensagem: '' })
-
   useReveal()
-
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setLoading(true)
-    await supabase.from('messages').insert([{
-      name: form.nome,
-      email: form.email,
-      message: form.mensagem,
-    }])
-    setLoading(false)
-    setEnviado(true)
-  }
 
   return (
     <section id="contato" style={{ padding: '100px 40px', background: '#F2EBD9' }}>
@@ -81,25 +61,15 @@ export default function Contato() {
 
           <div className="reveal reveal-delay-1">
             <span style={{ fontSize: '11px', letterSpacing: '0.3em', textTransform: 'uppercase', color: '#F5A623', marginBottom: '16px', display: 'block' }}>Fale conosco</span>
-            <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '28px', fontWeight: 700, color: '#2E2B26', marginBottom: '28px' }}>
-              Manda uma <em style={{ color: '#F5A623', fontWeight: 400 }}>mensagem</em>
+            <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '28px', fontWeight: 700, color: '#2E2B26', marginBottom: '16px' }}>
+              Chama no <em style={{ color: '#F5A623', fontWeight: 400 }}>WhatsApp</em>
             </h3>
-            {enviado ? (
-              <div style={{ textAlign: 'center', padding: '48px 24px' }}>
-                <div style={{ fontSize: '32px', marginBottom: '12px' }}>✓</div>
-                <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '22px', color: '#F5A623', marginBottom: '8px' }}>Mensagem enviada!</h3>
-                <p style={{ fontSize: '14px', color: '#8C8278' }}>Retornaremos em breve.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <input name="nome" type="text" placeholder="Seu nome" required onChange={handleChange} value={form.nome} style={{ width: '100%', background: '#fff', border: '1px solid rgba(46,43,38,0.12)', borderRadius: '2px', padding: '14px 16px', fontSize: '14px', fontFamily: 'inherit', color: '#2E2B26', outline: 'none' }} />
-                <input name="email" type="email" placeholder="Seu e-mail" required onChange={handleChange} value={form.email} style={{ width: '100%', background: '#fff', border: '1px solid rgba(46,43,38,0.12)', borderRadius: '2px', padding: '14px 16px', fontSize: '14px', fontFamily: 'inherit', color: '#2E2B26', outline: 'none' }} />
-                <textarea name="mensagem" placeholder="Sua mensagem..." rows={4} required onChange={handleChange} value={form.mensagem} style={{ width: '100%', background: '#fff', border: '1px solid rgba(46,43,38,0.12)', borderRadius: '2px', padding: '14px 16px', fontSize: '14px', fontFamily: 'inherit', color: '#2E2B26', outline: 'none', resize: 'vertical' }} />
-                <button type="submit" disabled={loading} style={{ background: loading ? '#C8841A' : '#F5A623', color: '#fff', border: 'none', padding: '14px 28px', fontSize: '13px', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', fontFamily: 'inherit', borderRadius: '2px', cursor: loading ? 'not-allowed' : 'pointer', width: '100%' }}>
-                  {loading ? 'Enviando...' : 'Enviar mensagem'}
-                </button>
-              </form>
-            )}
+            <p style={{ fontSize: '15px', fontWeight: 300, color: '#4A4540', lineHeight: 1.7, marginBottom: '24px' }}>
+              Dúvidas sobre eventos, reservas ou aniversários? Fale direto com a gente. Respondemos por lá.
+            </p>
+            <a href={LINK_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', background: '#F5A623', color: '#fff', padding: '14px 28px', fontSize: '13px', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', borderRadius: '2px' }}>
+              Chamar no WhatsApp
+            </a>
           </div>
 
         </div>
