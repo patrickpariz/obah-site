@@ -60,7 +60,7 @@ export default function Hero() {
           }}>
             Ver próximos eventos
           </a>
-          <a href="#comemore" style={{
+          <a href="https://ingressos.obahoficial.com.br/reservas" style={{
             background: 'transparent', color: '#2E2B26', padding: '15px 36px',
             fontSize: '13px', fontWeight: 500, letterSpacing: '0.08em',
             textTransform: 'uppercase', textDecoration: 'none',

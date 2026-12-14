@@ -101,7 +101,7 @@ export default function Footer() {
                   { label: 'Home', href: '#home' },
                   { label: 'Sobre', href: '#sobre' },
                   { label: 'Eventos', href: '#eventos' },
-                  { label: 'Comemore conosco', href: '#comemore' },
+                  { label: 'Comemore conosco', href: 'https://ingressos.obahoficial.com.br/reservas' },
                   { label: 'Contato', href: '#contato' },
                 ].map(item => (
                   <li key={item.label}>

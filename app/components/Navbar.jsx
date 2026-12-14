@@ -15,7 +15,7 @@ export default function Navbar() {
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 20)
-      const sections = ['home', 'sobre', 'eventos', 'comemore', 'contato']
+      const sections = ['home', 'sobre', 'eventos', 'contato']
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id)
         if (el && window.scrollY >= el.offsetTop - 100) {
@@ -35,7 +35,7 @@ export default function Navbar() {
 const links = [
   { label: 'Sobre', href: '/#sobre', id: 'sobre' },
   { label: 'Eventos', href: '/#eventos', id: 'eventos' },
-  { label: 'Comemore', href: '/#comemore', id: 'comemore' },
+    { label: 'Reservas', href: 'https://ingressos.obahoficial.com.br/reservas', id: 'reservas' },
   { label: 'Contato', href: '/#contato', id: 'contato' },
   { label: 'Cardápio', href: '/cardapio', id: 'cardapio' },
 ]
